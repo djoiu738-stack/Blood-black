@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لعبة الشخصيات</title>
+    <style>
+        body { 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; background: #f7f7f7; font-family: sans-serif;
+        }
+        #game {
+            width: 600px; height: 200px; background: white;
+            border-bottom: 3px solid #555; position: relative; overflow: hidden;
+        }
+        /* تصميم الشخصية */
+        #character {
+            width: 50px; height: 50px;
+            position: absolute; bottom: 0; left: 50px;
+            font-size: 40px; /* لتكبير الإيموجي */
+            display: flex; justify-content: center; align-items: center;
+        }
+        /* تصميم العدو */
+        #enemy {
+            width: 40px; height: 40px;
+            position: absolute; bottom: 0; right: -50px;
+            font-size: 30px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .jump { animation: jump-anim 0.5s linear; }
+        @keyframes jump-anim {
+            0% { bottom: 0; }
+            50% { bottom: 100px; }
+            100% { bottom: 0; }
+        }
+        .move { animation: move-anim 1.5s infinite linear; }
+        @keyframes move-anim {
+            0% { right: -50px; }
+            100% { right: 100%; }
+        }
+    </style>
+</head>
+<body onclick="jump()">
+
+    <div id="game">
+        <div id="character">🦖</div> 
+        <div id="enemy" class="move">🌵</div>
+    </div>
+
+    <script>
+        const char = document.getElementById("character");
+        const enemy = document.getElementById("enemy");
+
+        function jump() {
+            if(!char.classList.contains("jump")) {
+                char.classList.add("jump");
+                setTimeout(() => char.classList.remove("jump"), 500);
+            }
+        }
+
+        setInterval(() => {
+            let charTop = parseInt(window.getComputedStyle(char).getPropertyValue("top"));
+            let enemyLeft = parseInt(window.getComputedStyle(enemy).getPropertyValue("left"));
+            if(enemyLeft < 90 && enemyLeft > 50 && charTop >= 150) {
+                alert("خسرت!");
+                location.reload();
+            }
+        }, 10);
+    </script>
+</body>
+</html>
